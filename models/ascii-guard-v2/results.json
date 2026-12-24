@@ -1,0 +1,277 @@
+{
+  "epoch": 10,
+  "checkpoint_sha256": "7fdcc1bd7593d65e00da9cf1ffd4319b2baa6bbf69c3a788be58e02c4d6567d9",
+  "cutoff": 5.787228584289551,
+  "decision": "logit > cutoff",
+  "classes": [
+    "muffin",
+    "chihuahua"
+  ],
+  "manifest": "367d2136918e74a1a27aa23f35cd480254b64cdfb2123abf1260941df4805e0b",
+  "val": {
+    "cutoff": 5.787228584289551,
+    "recall": 0.5934579439252337,
+    "fpr": 0.009774436090225564,
+    "true_positives": 2540,
+    "false_positives": 39,
+    "positives": 4280,
+    "negatives": 3990,
+    "auc": 0.9673291874546178,
+    "pauc": 0.7598372957707753,
+    "fpr_ci95": [
+      0.004761904761904762,
+      0.01553884711779449
+    ],
+    "recall_ci95": [
+      0.5586448598130842,
+      0.6259345794392522
+    ],
+    "grids_sha256": "0bb1622d23167e35dfa7ce9b0e6eeaa0aa2e8852d7e96c2e9e520c513ffc96ff",
+    "sources": 827,
+    "per_mode": {
+      "shade": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6261682242990654,
+        "fpr": 0.012531328320802004,
+        "true_positives": 268,
+        "false_positives": 5,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9760499379289346,
+        "pauc": 0.78098277205718
+      },
+      "blocks": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6308411214953271,
+        "fpr": 0.007518796992481203,
+        "true_positives": 270,
+        "false_positives": 3,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9806467102335278,
+        "pauc": 0.7753565334460464
+      },
+      "line": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6261682242990654,
+        "fpr": 0.007518796992481203,
+        "true_positives": 268,
+        "false_positives": 3,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.97114281029677,
+        "pauc": 0.7791877900735025
+      },
+      "braille": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6261682242990654,
+        "fpr": 0.012531328320802004,
+        "true_positives": 268,
+        "false_positives": 5,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9722436933455134,
+        "pauc": 0.7424965927710838
+      },
+      "chafa_braille": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6355140186915887,
+        "fpr": 0.015037593984962405,
+        "true_positives": 272,
+        "false_positives": 6,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9676996228889982,
+        "pauc": 0.7956692557957614
+      },
+      "chafa_half": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.5887850467289719,
+        "fpr": 0.010025062656641603,
+        "true_positives": 252,
+        "false_positives": 4,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9580786077342889,
+        "pauc": 0.7556941242412376
+      },
+      "chafa_ascii": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6214953271028038,
+        "fpr": 0.012531328320802004,
+        "true_positives": 266,
+        "false_positives": 5,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9679689878902864,
+        "pauc": 0.7447829878552108
+      },
+      "jp2a": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6401869158878505,
+        "fpr": 0.010025062656641603,
+        "true_positives": 274,
+        "false_positives": 4,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9735670953083644,
+        "pauc": 0.8030051411815124
+      },
+      "ascii_magic": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6214953271028038,
+        "fpr": 0.007518796992481203,
+        "true_positives": 266,
+        "false_positives": 3,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9732274611763052,
+        "pauc": 0.7606553367403857
+      },
+      "img2txt": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.3177570093457944,
+        "fpr": 0.002506265664160401,
+        "true_positives": 136,
+        "false_positives": 1,
+        "positives": 428,
+        "negatives": 399,
+        "auc": 0.9198170660295599,
+        "pauc": 0.6943616496743668
+      }
+    }
+  },
+  "test": {
+    "cutoff": 5.787228584289551,
+    "recall": 0.6076923076923076,
+    "fpr": 0.004761904761904762,
+    "true_positives": 2607,
+    "false_positives": 19,
+    "positives": 4290,
+    "negatives": 3990,
+    "auc": 0.9688479941111519,
+    "pauc": 0.7862486040216798,
+    "fpr_ci95": [
+      0.0020050125313283208,
+      0.008270676691729323
+    ],
+    "recall_ci95": [
+      0.5731934731934732,
+      0.6407925407925408
+    ],
+    "grids_sha256": "cbc1fbc5530d17b803191622e6f289ac4cd928872ad9d8c9cb10c813754e5b52",
+    "sources": 828,
+    "per_mode": {
+      "shade": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6713286713286714,
+        "fpr": 0.007518796992481203,
+        "true_positives": 288,
+        "false_positives": 3,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9768243452453979,
+        "pauc": 0.7702494396490693
+      },
+      "blocks": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6806526806526807,
+        "fpr": 0.005012531328320802,
+        "true_positives": 292,
+        "false_positives": 2,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9815038762407184,
+        "pauc": 0.7974519529663672
+      },
+      "line": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6480186480186481,
+        "fpr": 0.005012531328320802,
+        "true_positives": 278,
+        "false_positives": 2,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9668343352553878,
+        "pauc": 0.8198545408278284
+      },
+      "braille": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.627039627039627,
+        "fpr": 0.005012531328320802,
+        "true_positives": 269,
+        "false_positives": 2,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9713794976952872,
+        "pauc": 0.8040045117537844
+      },
+      "chafa_braille": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6503496503496503,
+        "fpr": 0.005012531328320802,
+        "true_positives": 279,
+        "false_positives": 2,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9724544461386566,
+        "pauc": 0.8083758200129532
+      },
+      "chafa_half": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.5547785547785548,
+        "fpr": 0.002506265664160401,
+        "true_positives": 238,
+        "false_positives": 1,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9706609180293391,
+        "pauc": 0.8019289476575908
+      },
+      "chafa_ascii": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6107226107226107,
+        "fpr": 0.0,
+        "true_positives": 262,
+        "false_positives": 0,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9736754473596578,
+        "pauc": 0.845618544375487
+      },
+      "jp2a": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6526806526806527,
+        "fpr": 0.007518796992481203,
+        "true_positives": 280,
+        "false_positives": 3,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9733132364711312,
+        "pauc": 0.7711536457899855
+      },
+      "ascii_magic": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.6386946386946387,
+        "fpr": 0.007518796992481203,
+        "true_positives": 274,
+        "false_positives": 3,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.9730737099158152,
+        "pauc": 0.8063795207408009
+      },
+      "img2txt": {
+        "cutoff": 5.787228584289551,
+        "recall": 0.34265734265734266,
+        "fpr": 0.002506265664160401,
+        "true_positives": 147,
+        "false_positives": 1,
+        "positives": 429,
+        "negatives": 399,
+        "auc": 0.916060547639495,
+        "pauc": 0.6787220537551137
+      }
+    }
+  }
+}

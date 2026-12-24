@@ -1,0 +1,8 @@
+\section{What does the lettering say?}
+\label{sec:method}
+
+FIGlet turns ordinary text into large letters. We wanted the reverse: paste in a banner and get back a phrase that someone can search or read in context. A user of a FIGlet library asked for just that in 2017 \citep{gofigure2017request}.
+
+We called the reader \unfiglet{}. To teach it, we gave FIGlet one or two English words at a time. The banner became the input and the words became the answer. We kept every space and line break in place so that a stroke on one line would meet the next stroke on the line below. The reader works directly on those rows of characters, without a screenshot or a font name.
+
+We could draw examples in all 48 fonts we wanted to support. The useful test was whether the reader could recognise \emph{new words} in those fonts. We set aside the test words before making any banners. Appendix~\ref{sec:records} gives the training and scoring details.

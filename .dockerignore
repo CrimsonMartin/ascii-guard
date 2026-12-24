@@ -1,0 +1,10 @@
+**
+!models/*/*.json
+!models/*/*.py
+!models/*/*.safetensors
+!models/*/LICENSE
+!models/*/README.md
+!models/*/SHA256SUMS
+!models/unfiglet/example.txt
+!smoke.py
+!LICENSE

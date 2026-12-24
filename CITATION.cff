@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use ASCII Guard, please cite this research release."
+title: "ASCII Guard: Reading Words and Pictures Drawn with Text"
+authors:
+  - given-names: Michael
+    family-names: Folz
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/CrimsonMartin/ascii-guard"
+url: "https://github.com/CrimsonMartin/ascii-guard/releases/tag/v0.1"

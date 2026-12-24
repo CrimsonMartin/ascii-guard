@@ -1,0 +1,35 @@
+\section{Picture classification and false alerts}
+\label{sec:guard}
+
+\paragraph{Data.}
+We retained 5{,}515 of 5{,}917 files from Samuel Cortinhas's \href{https://www.kaggle.com/datasets/samuelcortinhas/muffin-vs-chihuahua-image-classification}{Muffin vs Chihuahua} collection. We grouped near-duplicates and verified identical splits across runs: 3{,}860 training, 827 validation and 828 test photos. All used our shade, block, line and braille modes, three Chafa modes and one each from jp2a, ascii-magic and img2txt.
+
+\paragraph{Models.}
+The first classifier kept pretrained glyph embeddings fixed and trained its convolutions and binary head on fresh renderings each pass. The second (v2) needed no transcription checkpoint. We initialised its trainable embeddings with $4\times8$ glyph bitmaps. Four residual stages reduce a $64\times128$ grid to feature maps. A linear layer combines each map's mean and maximum into a single score. The network has 1{,}412{,}705 parameters.
+
+For v2 we cached two training views per photograph per mode (77{,}200 grids) and one validation view (8{,}270 grids). We shuffled and randomly shifted training grids. AdamW used batches of 128 and a one-cycle schedule peaking at 0.002. Sixteen epochs took 169 seconds on an RTX A4500 including validation, excluding rendering and container build time.
+
+\paragraph{Decision rule.}
+We maximised validation standardised partial ROC area up to a 1\% false-positive rate (FPR), selecting cycle 37 and epoch 10 respectively. Each model's threshold allowed at most 39 false alerts on 3{,}990 validation negatives. For v2 the score must exceed the 40th-highest negative logit. We fixed both thresholds before testing.
+
+\begin{table}[htbp]
+\centering
+\caption{Decisions on 828 test photographs rendered ten ways. We count false positives (FP) among 3{,}990 muffin renderings and true positives (TP) among 4{,}290 chihuahua renderings.}
+\label{tab:guard}
+\begin{tabular}{lrrrrrr}
+\toprule
+Classifier & FP & FPR & TP & Recall & ROC AUC & Partial AUC \\
+\midrule
+First & 58 & 1.45\% & 2{,}776 & 64.71\% & 0.9649 & 0.7481 \\
+Independent (v2) & 19 & 0.48\% & 2{,}607 & 60.77\% & 0.9688 & 0.7862 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+Only v2 met the 1\% target on test, at the cost of lower recall (Table~\ref{tab:guard}). Its 95\% intervals were 0.20--0.83\% for FPR and 57.32--64.08\% for recall. We resampled photographs within class 2{,}000 times, keeping all ten renderings together and the fitted models and thresholds fixed.
+
+At 39 test false positives apiece, recall was 60.19\% and 66.48\%, respectively. Unlike Table~\ref{tab:guard}, this comparison uses test labels to pick thresholds. The paired partial AUC difference was $+0.0382$ (95\% interval $-0.0065$ to $+0.0872$). The interval spans zero, we reused a previously studied test set and several design choices changed together. Superiority is uncertain.
+
+\paragraph{Verification.}
+We used archived predictions for the first model because its weights were unavailable. A fresh checkout of v2 with regenerated validation grids reproduced 2{,}540/4{,}280 true positives and 39/3{,}990 false positives.

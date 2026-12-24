@@ -1,0 +1,34 @@
+\paragraph{How much did it read?}
+We counted a banner as correct only if the entire message matched, spaces included. The reader got 7{,}971 of 8{,}192 right (97.30\%). Two-word banners accounted for 165 of the 221 mistakes. They are longer as well as having a space, so the difference cannot be blamed on spacing alone.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete messages read correctly. Each row counts banners, not distinct words.}
+\label{tab:primary}
+\begin{tabular}{lrr}
+\toprule
+Test banner & Correct / total & Exact match \\
+\midrule
+One word & 4{,}411 / 4{,}467 & 98.75\% \\
+Two words & 3{,}560 / 3{,}725 & 95.57\% \\
+Combined & 7{,}971 / 8{,}192 & 97.30\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The average hides a practical problem. Three fonts accounted for 150 mistakes. The reader got 92 of 170 banners right in \code{italic}, 135 of 170 in \code{straight} and 155 of 192 in \code{mini}. In 37 other fonts it read every sampled banner correctly.
+
+\paragraph{Is this \code{clay} or \code{day}?}
+In \code{mini}, a \code{c} followed by an \code{l} makes exactly the same marks as a \code{d}:
+\begin{center}
+\begin{minipage}{0.18\linewidth}
+\begin{verbatim}
+ _| _.
+(_|(_|\/
+      /
+\end{verbatim}
+\end{minipage}
+\end{center}
+We checked the complete output for both words, down to the spaces. It was identical in \code{mini}, and the same pair also coincided in \code{straight} and \code{threepoint}. We do not know how many test errors have this explanation. For a moderator, the lesson is simple: keep the banner and the surrounding conversation alongside the suggested reading.
+
+The reader returns lower-case letters and spaces only. We tested a single band of lettering, not long passages, unfamiliar fonts or hand-edited comments. And if the marks form a face rather than a word, there may be nothing to transcribe.

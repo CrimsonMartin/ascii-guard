@@ -1,0 +1,20 @@
+\section{Reproducing the banner experiment}
+\label{sec:records}
+
+\paragraph{Words and fonts.}
+We deduplicated the US English no-swears list from \href{https://github.com/first20hours/google-10000-english}{Google 10,000 English}, keeping lower-case ASCII words of 3--10 letters. We took the first eight hexadecimal digits of each word's SHA-256 hash as an integer modulo ten. Bucket 0 gave 919 test words, bucket 1 gave 883 validation words and the rest gave 6{,}927 training words. Both words of a pair come from the same split.
+
+We chose fonts uniformly and proposed two words 45\% of the time. If a banner exceeded 12 rows or 184 columns we resampled the text in the same font, favouring shorter messages in wide fonts. We kept printable ASCII lines. Sampling with replacement gave 4{,}631 distinct test messages, 7{,}983 message--font pairs and 7{,}964 distinct grids. Ten workers each prefetched one batch in memory. We used pyfiglet 1.0.4, seed 20261217, the split and batch index to regenerate each batch.
+
+\paragraph{Reader.}
+Banners start two rows down and four columns into a space-filled $16\times192$ grid. We varied placement in half the training examples. The input wrapper clips overflow, treats unknown symbols alike and does not expand tabs. A learned table supplies 32 features per cell. Each of four blocks uses two $3\times3$ convolutions with replicate padding, batch normalisation and GELU. Channel counts are 32, 64, 128 and 128. Max pooling by $(2,1)$, $(2,2)$, $(2,1)$ and $(2,1)$ reduces the grid to one row of 96 positions. Two width-five convolutions with GELU and dropout precede the pointwise output layer. The reader has 762{,}748 parameters.
+
+Connectionist temporal classification \citep{graves2006ctc} lets us train without letter boundaries. We take the top symbol at each position, merge adjacent repeats and remove blanks. A blank between two \code{l}s preserves the double letter in \code{hello}. No dictionary correction is applied.
+
+\paragraph{Training and scoring.}
+We trained from scratch for ten epochs of 512 batches of 128 (655{,}360 examples). AdamW used weight decay 0.01 and a one-cycle schedule peaking at 0.002 after 10\% warm-up. We clipped gradient norm at 5. Training used bfloat16 mixed precision, evaluation full precision. One RTX A4500 took 187 seconds including generation and validation, excluding container build and final testing. We ran one seed.
+
+Epoch 9 had the lowest validation character error rate (CER): 0.0038, with 3{,}994 of 4{,}096 banners correct. CER divides total edits by total target characters. Test CER was 0.0024 for one word and 0.0048 for two, or 317 edits in 79{,}708 characters overall (0.0040).
+
+\paragraph{Verification.}
+The private archive at \path{artifacts/unfiglet/} includes fonts by name, configuration, checksums, history and checkpoints. A fresh Git LFS checkout reproduced all test counts on the same GPU. The CPU package loads weights separately. For Figure~\ref{fig:roundtrip}, both \code{Reader("best.pt").read(text)} and \code{unfiglet --model best.pt banner.txt} returned \code{hello world}.

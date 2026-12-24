@@ -1,0 +1,8 @@
+\section{Related work}
+\label{sec:related}
+
+An early programming challenge asked contestants to read a single five-row alphabet \citep{steadybox2017read}. The Vision-in-Text Challenge tests individual characters and short strings \citep{jiang2024artprompt}. Closest to our task, \citet{spencer2026ascii} generates words with pyfiglet and uses a learned query for each output position. We instead read across the columns and let the alignment determine where each letter begins and ends. The projects use different data, so their scores are not directly comparable.
+
+Scene-text recognition offers two useful precedents: training on synthetic words \citep{jaderberg2014synthetic} and reading a sequence without first cutting it into letters \citep{shi2015sequence}. We use both ideas. Since a banner already has a grid, we can skip drawing it in a display font. We have not benchmarked that choice against conventional optical character recognition.
+
+Recognising a picture calls for a different answer. A category may suffice for a drawing \citep{matsumoto2018ascii,jia2025asciieval}; a searchable transcription needs every letter and space in order.

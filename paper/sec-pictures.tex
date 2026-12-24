@@ -1,0 +1,17 @@
+\section{What does the drawing show?}
+\label{sec:pictures}
+
+We could ask FIGlet to draw the word \code{dog} and check the spelling of the answer. How could we do the same for a drawing of a dog? We started with a photograph, converted it to rows of characters and kept the name of the subject as the answer. That gave us practice examples for a second model without having to label thousands of drawings by hand.
+
+We deliberately chose a harmless stand-in for the explicit images that prompted the project. Chihuahuas and muffins can look surprisingly alike even in photographs. Could the model still tell them apart after the conversion? Neither subject represents a policy violation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.61\linewidth]{figures/fig-photos.pdf}
+\caption{Two photographs drawn with text. Knowing what was in the photograph does not guarantee that enough detail survived for a person to recognise it.}
+\label{fig:photos}
+\end{figure}
+
+We drew each of 828 test photographs ten ways. Each classifier saw one rendering at a time, without the photograph or the name of the converter. To see what a review queue might look like, we counted a chihuahua as the subject to find and a muffin mistaken for one as a false alert.
+
+We aimed for at most one false alert per hundred muffin drawings. The first classifier raised 58 false alerts in 3{,}990 drawings. The second raised just 19, meeting the target. But it also missed 169 more chihuahua drawings. A shorter queue came at a cost (Appendix~\ref{sec:guard}).
